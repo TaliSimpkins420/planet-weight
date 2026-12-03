@@ -76,13 +76,13 @@ def convert_on_unit_change() -> None:
 st.html(hero_html())
 
 tabs = st.tabs([
-    "\U0001F3E0 Home",
-    "\U0001F9EE Calculator",
-    "\U0001F4CA Comparison Chart",
-    "\U0001FA90 Planet Facts",
-    "\U0001F52C Science & Math",
-    "\U0001F469\u200D\U0001F4BB About",
-    "\U0001F4DA References",
+    "Home",
+    "Calculator",
+    "Comparison Chart",
+    "Planet Facts",
+    "Science & Math",
+    "About",
+    "References",
 ])
 
 # ---------------------------------------------------------------------------
