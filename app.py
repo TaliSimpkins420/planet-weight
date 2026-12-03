@@ -81,7 +81,7 @@ tabs = st.tabs([
     "\U0001F4CA Comparison Chart",
     "\U0001FA90 Planet Facts",
     "\U0001F52C Science & Math",
-    "\U0001F469‍\U0001F4BB About",
+    "\U0001F469\u200D\U0001F4BB About",
     "\U0001F4DA References",
 ])
 
