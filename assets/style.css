@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Space theme for the Planetary Weight Calculator
+   Loaded by app.py and injected into the Streamlit page.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #05060f;
+  --panel: rgba(18, 22, 44, 0.72);
+  --panel-border: rgba(140, 160, 255, 0.18);
+  --text: #e8ecff;
+  --muted: #9aa3c7;
+  --accent: #8b9dff;
+  --accent-2: #ffb86b;
+}
+
+/* ---------- Starfield background (pure CSS, three layers of dots) ---------- */
+.stApp {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, rgba(255,255,255,.8), transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px, #cfd8ff, transparent),
+    radial-gradient(1px 1px at 260px 40px, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 330px 210px, #fff, transparent),
+    radial-gradient(ellipse 60% 40% at 85% 0%, rgba(88, 70, 200, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(30, 120, 200, 0.18), transparent 70%);
+  background-size: 360px 260px, 360px 260px, 360px 260px, 360px 260px, 360px 260px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* A second, twinkling star layer that fades in and out */
+.stApp::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 60px 120px, #fff, transparent),
+    radial-gradient(1px 1px at 170px 20px, #ffe9c4, transparent),
+    radial-gradient(2px 2px at 300px 170px, #dbe3ff, transparent),
+    radial-gradient(1px 1px at 410px 90px, #fff, transparent);
+  background-size: 470px 300px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+
+[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 1180px; padding-top: 2rem; position: relative; z-index: 1; }
+
+/* ---------- Typography ---------- */
+html, body, .stApp, .stMarkdown, p, li, td, th, label {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+h1, h2, h3, h4, .hero h1, .pcard-name {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif !important;
+  letter-spacing: -0.01em;
+}
+a { color: #a9b6ff; }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 2rem 2.2rem;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(40, 34, 110, .55), rgba(10, 14, 40, .65));
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255,255,255,.06);
+  margin-bottom: 1.2rem;
+  animation: fadeUp .7s ease both;
+}
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .16em; font-size: .75rem;
+  color: var(--accent-2); font-weight: 600; margin-bottom: .6rem;
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.08; margin: 0 0 .8rem 0;
+  color: #fff; padding: 0;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, #ffb86b, #ff7eb6 45%, #8b9dff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p { color: #c6cdf0; font-size: 1.05rem; max-width: 560px; }
+.byline { color: var(--muted); font-size: .9rem; margin-top: .8rem; }
+.byline strong { color: #fff; }
+
+.hero-art { position: relative; height: 230px; }
+.hero-planet { position: absolute; inset: 0; margin: auto; width: 190px; height: 190px;
+  animation: float 7s ease-in-out infinite; }
+.orbit { position: absolute; inset: 0; margin: auto; border-radius: 50%;
+  border: 1px dashed rgba(170, 185, 255, .22); }
+.orbit-1 { width: 230px; height: 230px; animation: spin 18s linear infinite; }
+.orbit-2 { width: 300px; height: 300px; animation: spin 30s linear infinite reverse; }
+.moonlet { position: absolute; top: -16px; left: 50%; width: 32px; height: 32px; margin-left: -16px; }
+.moonlet.small { width: 22px; height: 22px; top: -11px; margin-left: -11px; }
+.hero img, .pcard-art img, .fact-art img, .hero svg, .pcard svg, .fact-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tabs ---------- */
+.stTabs [data-baseweb="tab-list"] {
+  gap: .25rem; background: rgba(12, 15, 34, .7); padding: .35rem; border-radius: 14px;
+  border: 1px solid var(--panel-border); overflow-x: auto;
+}
+.stTabs [data-baseweb="tab"] { border-radius: 10px; padding: .45rem .9rem; white-space: nowrap; }
+.stTabs [aria-selected="true"] { background: rgba(139, 157, 255, .18); }
+
+/* ---------- Bordered containers -> glass panels ---------- */
+[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stVerticalBlock"] > div[style*="border"] {
+  background: var(--panel);
+  border-color: var(--panel-border) !important;
+  border-radius: 18px !important;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Result cards ---------- */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: .4rem 0 1rem 0;
+}
+.pcard {
+  position: relative;
+  background: linear-gradient(180deg, rgba(26, 30, 62, .85), rgba(12, 14, 32, .9));
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 1.1rem 1.1rem .9rem;
+  overflow: hidden;
+  animation: fadeUp .55s ease both;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.pcard::before {   /* coloured glow in the card's corner, tinted per planet */
+  content: ""; position: absolute; width: 160px; height: 160px; right: -60px; top: -60px;
+  background: radial-gradient(circle, var(--accent), transparent 65%); opacity: .22;
+}
+.pcard:hover { transform: translateY(-5px); border-color: var(--accent);
+  box-shadow: 0 16px 40px rgba(0,0,0,.45), 0 0 0 1px var(--accent); }
+.pcard:hover .pcard-art { transform: rotate(-8deg) scale(1.06); }
+.pcard-art { width: 86px; height: 86px; margin-bottom: .4rem; transition: transform .4s ease; }
+.pcard-kind { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.pcard-name { font-size: 1.35rem; margin: .1rem 0 .3rem 0; padding: 0; color: #fff; }
+.pcard-weight { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: #fff; line-height: 1.1; }
+.pcard-weight span { font-size: .95rem; color: var(--muted); margin-left: .3rem; font-weight: 500; }
+.pcard-bar { height: 6px; background: rgba(255,255,255,.08); border-radius: 99px; margin: .6rem 0 .7rem; overflow: hidden; }
+.pcard-bar div { height: 100%; background: linear-gradient(90deg, var(--accent), #fff); border-radius: 99px;
+  animation: grow 1s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.pcard-stats { display: grid; padding: 0; margin: 0 !important; grid-template-columns: repeat(2, 1fr); gap: .3rem; margin: 0; }
+.pcard-stats .stat { display: flex; flex-direction: column; min-width: 0; background: rgba(255,255,255,.04); border-radius: 10px; padding: .35rem .4rem; }
+.pcard-stats .dt { font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0; }
+.pcard-stats .dd { font-size: .78rem; margin: 0; overflow: hidden; text-overflow: ellipsis; color: #fff; font-weight: 600; white-space: nowrap; }
+.pcard-note { font-size: .72rem; color: var(--muted); margin-top: .6rem; }
+.pcard-link { position: absolute; top: 1rem; right: 1rem; font-size: .72rem; color: #c9d1ff !important;
+  text-decoration: none; opacity: .75; }
+.pcard-link:hover { opacity: 1; text-decoration: underline; }
+
+.pcard-stats .stat:last-child { grid-column: span 2; }
+
+/* ---------- Facts tab art ---------- */
+.fact-art { margin: 0 auto; animation: float 8s ease-in-out infinite; }
+
+/* ---------- Facts tab stat tiles ---------- */
+.fact-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; font-family: 'Inter', sans-serif; }
+.fact-stats div { background: rgba(255,255,255,.04); border: 1px solid var(--panel-border);
+  border-radius: 12px; padding: .5rem .7rem; display: flex; flex-direction: column; }
+.fact-stats span { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.fact-stats b { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; color: #fff; }
+.fact-stats em { font-style: normal; font-size: .75rem; color: var(--muted); }
+
+/* ---------- Metric tiles ---------- */
+[data-testid="stMetric"] {
+  background: var(--panel); border: 1px solid var(--panel-border);
+  border-radius: 16px; padding: .8rem 1rem;
+}
+
+/* ---------- Footer ---------- */
+.footer { text-align: center; color: var(--muted); font-size: .85rem; margin: 2.5rem 0 1rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding: 1.4rem 1.2rem; }
+  .hero-art { height: 170px; order: -1; }
+  .hero-planet { width: 140px; height: 140px; }
+  .orbit-1 { width: 170px; height: 170px; }
+  .orbit-2 { width: 220px; height: 220px; }
+  .pgrid { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+  .pcard { padding: .9rem .8rem .8rem; }
+  .pcard-art { width: 64px; height: 64px; }
+  .pcard-weight { font-size: 1.5rem; }
+  .pcard-stats { grid-template-columns: 1fr; }
+  .pcard-stats .stat:last-child { grid-column: auto; }
+  .pcard-link { display: none; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,11 @@
+name,kind,gravity,gravity_ratio,mass_1e24kg,mass_ratio,diameter_km,diameter_ratio,density,day_hours,moons,mean_temp_c,solid_surface,factsheet
+Mercury,Terrestrial planet,3.7,0.378,0.33,0.0553,4879,0.383,5429,4222.6,0,167,True,https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html
+Venus,Terrestrial planet,8.9,0.907,4.87,0.815,12104,0.949,5243,2802.0,0,464,True,https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html
+Earth,Terrestrial planet,9.8,1.0,5.97,1.0,12756,1.0,5514,24.0,1,15,True,https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+Moon,Earth's natural satellite,1.6,0.166,0.073,0.0123,3475,0.2724,3340,708.7,0,-20,True,https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+Mars,Terrestrial planet,3.7,0.377,0.642,0.107,6792,0.532,3934,24.7,2,-65,True,https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html
+Jupiter,Gas giant,23.1,2.36,1898,317.8,142984,11.21,1326,9.9,95,-110,False,https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html
+Saturn,Gas giant,9.0,0.916,568,95.2,120536,9.45,687,10.7,274,-140,False,https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html
+Uranus,Ice giant,8.7,0.889,86.8,14.5,51118,4.01,1270,17.2,28,-195,False,https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html
+Neptune,Ice giant,11.0,1.12,102,17.1,49528,3.88,1638,16.1,16,-200,False,https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html
+Pluto,Dwarf planet (bonus),0.6,0.071,0.013,0.0022,2376,0.187,1850,153.3,5,-225,True,https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html
